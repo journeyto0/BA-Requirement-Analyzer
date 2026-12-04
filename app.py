@@ -112,18 +112,9 @@ if st.button("Analyze Requirements"):
 
                 result = response.choices[0].message.content
 
-                # Save result for later display/export in text format 
+                # Save result for later display/export in text format
                 st.session_state["ai_result"] = result
-
                 st.success("Analysis Complete!")
-                st.subheader("2. AI Analysis Result")
-                st.markdown(result)
-                st.download_button(
-                    label="Download Full Report as .txt",
-                    data=result,
-                    file_name="BRD-Analysis.txt",
-                    mime="text/plain",
-                )
 
         except Exception as e:
             st.error(f"Error: {e}")
@@ -131,4 +122,13 @@ if st.button("Analyze Requirements"):
                 "Tip: Check if your Groq API Key is correct. If you see an error. "
                 "quota error, wait 60 seconds and try again. Free tier has limits."
             )
-```
+
+if st.session_state.get("ai_result"):
+    st.subheader("2. AI Analysis Result")
+    st.markdown(st.session_state["ai_result"])
+    st.download_button(
+        label="Download Full Report as .txt",
+        data=st.session_state["ai_result"],
+        file_name="BRD-Analysis.txt",
+        mime="text/plain",
+    )
